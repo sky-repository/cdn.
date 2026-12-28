@@ -17,16 +17,14 @@
 </head>
 <body>
   <iframe id="player" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
   <script>
     const params = new URLSearchParams(window.location.search);
     const videoId = params.get('v');
     if (videoId) {
-      // 必ず「`（バッククォート）」と「${videoId}」を使用
-     const targetUrl = "https://youtube.com" + id + "?autoplay=1";
-     frame.src = targetUrl;
-
+      const embedUrl = ['https:', '', 'www.youtube.com', 'embed', videoId].join('/') + '?autoplay=1';
+      document.getElementById('player').src = embedUrl;
     }
   </script>
+
 </body>
 </html>
