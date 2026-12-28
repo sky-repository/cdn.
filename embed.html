@@ -23,7 +23,9 @@
     const videoId = params.get('v');
     if (videoId) {
       // 必ず「`（バッククォート）」と「${videoId}」を使用
-      document.getElementById('player').src = `https://youtube.com{videoId}?autoplay=1`;
+     const targetUrl = "https://youtube.com" + id + "?autoplay=1";
+     frame.src = targetUrl;
+
     }
   </script>
 </body>
