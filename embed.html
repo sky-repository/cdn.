@@ -17,7 +17,6 @@
       min-height: 100vh;
       box-sizing: border-box;
     }
-    /* 16:9のレスポンシブ対応コンテナ */
     .video-container {
       position: relative;
       width: 100%;
@@ -44,13 +43,10 @@
   <div id="player-wrapper" class="video-container"></div>
 
   <script>
-    // URLのクエリパラメーターを取得
     const params = new URLSearchParams(window.location.search);
-    // ?v=〇〇 または ?id=〇〇 のどちらでも取得できるように設定
     const videoId = params.get('v') || params.get('id');
     const wrapper = document.getElementById('player-wrapper');
 
-    // 不正な文字列（XSS対策など）を弾くため、英数字・ハイフン・アンダースコアの11文字形式かチェック
     if (videoId && /^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
       const iframe = document.createElement('iframe');
       iframe.src = `https://youtube.com{videoId}`;
